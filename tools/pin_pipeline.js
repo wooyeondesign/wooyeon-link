@@ -63,7 +63,7 @@ async function compose({srcs, mode, logo}){
   }
   const lg=await load('data:image/png;base64,'+logo); const lc=document.createElement('canvas'); lc.width=lg.width; lc.height=lg.height; const lx=lc.getContext('2d'); lx.drawImage(lg,0,0); const id2=lx.getImageData(0,0,lc.width,lc.height);
   const reg=g.getImageData(60,50,240,50).data; let lm=0; for(let i=0;i<reg.length;i+=4) lm+=.299*reg[i]+.587*reg[i+1]+.114*reg[i+2]; lm/=reg.length/4; const col=lm>150?[17,17,17]:[255,255,255];
-  for(let i=0;i<id2.data.length;i+=4){ const l=.299*id2.data[i]+.587*id2.data[i+1]+.114*id2.data[i+2]; id2.data[i]=col[0];id2.data[i+1]=col[1];id2.data[i+2]=col[2]; id2.data[i+3]=255-l; } lx.putImageData(id2,0,0);
+  for(let i=0;i<id2.data.length;i+=4){ const l=.299*id2.data[i]+.587*id2.data[i+1]+.114*id2.data[i+2]; id2.data[i]=col[0];id2.data[i+1]=col[1];id2.data[i+2]=col[2]; id2.data[i+3]=l; }  // 로고 원본은 검정 바탕에 흰 글자 → 밝은 곳(글자)만 남긴다 lx.putImageData(id2,0,0);
   g.drawImage(lc,60,62,220,220*lc.height/lc.width);
   return {url:cv.toDataURL('image/jpeg',0.93), layout, n:items.length, ar:+ar.toFixed(2)};
 }
